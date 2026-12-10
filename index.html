@@ -16,12 +16,7 @@
       --border: #334155;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -48,44 +43,14 @@
       align-items: center;
     }
 
-    .logo {
-      font-weight: 700;
-      font-size: 1.2rem;
-      color: var(--accent);
-      text-decoration: none;
-    }
+    .logo { font-weight: 700; font-size: 1.2rem; color: var(--accent); text-decoration: none; }
+    .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+    .nav-links a { color: var(--text-secondary); text-decoration: none; font-size: 0.95rem; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--accent); }
 
-    .nav-links {
-      display: flex;
-      gap: 1.5rem;
-      list-style: none;
-    }
-
-    .nav-links a {
-      color: var(--text-secondary);
-      text-decoration: none;
-      font-size: 0.95rem;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover {
-      color: var(--accent);
-    }
-
-    main {
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-    }
-
-    section {
-      padding: 4rem 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    section:last-of-type {
-      border-bottom: none;
-    }
+    main { max-width: 1000px; margin: 0 auto; padding: 0 1.5rem; }
+    section { padding: 4rem 0; border-bottom: 1px solid var(--border); }
+    section:last-of-type { border-bottom: none; }
 
     h2 {
       font-size: 1.75rem;
@@ -105,10 +70,7 @@
       border-radius: 3px;
     }
 
-    .hero {
-      padding: 5rem 0 4rem;
-    }
-
+    .hero { padding: 5rem 0 4rem; }
     .hero-badge {
       display: inline-block;
       background: rgba(56, 189, 248, 0.1);
@@ -121,31 +83,10 @@
       border: 1px solid rgba(56, 189, 248, 0.3);
     }
 
-    .hero h1 {
-      font-size: 2.75rem;
-      line-height: 1.2;
-      margin-bottom: 0.75rem;
-    }
-
-    .hero-subtitle {
-      font-size: 1.25rem;
-      color: var(--accent);
-      margin-bottom: 1.25rem;
-      font-weight: 500;
-    }
-
-    .hero p {
-      color: var(--text-secondary);
-      max-width: 720px;
-      margin-bottom: 2rem;
-      font-size: 1.05rem;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
+    .hero h1 { font-size: 2.75rem; line-height: 1.2; margin-bottom: 0.75rem; }
+    .hero-subtitle { font-size: 1.25rem; color: var(--accent); margin-bottom: 1.25rem; font-weight: 500; }
+    .hero p { color: var(--text-secondary); max-width: 720px; margin-bottom: 2rem; font-size: 1.05rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; }
 
     .btn {
       display: inline-block;
@@ -157,52 +98,15 @@
       font-size: 0.95rem;
     }
 
-    .btn-primary {
-      background-color: var(--accent);
-      color: #0f172a;
-    }
+    .btn-primary { background-color: var(--accent); color: #0f172a; }
+    .btn-primary:hover { background-color: var(--accent-hover); color: #ffffff; }
+    .btn-outline { border: 1px solid var(--border); color: var(--text-primary); background: var(--bg-secondary); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
 
-    .btn-primary:hover {
-      background-color: var(--accent-hover);
-      color: #ffffff;
-    }
-
-    .btn-outline {
-      border: 1px solid var(--border);
-      color: var(--text-primary);
-      background: var(--bg-secondary);
-    }
-
-    .btn-outline:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.25rem;
-    }
-
-    .skill-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1.5rem;
-    }
-
-    .skill-card h3 {
-      font-size: 1.1rem;
-      color: var(--accent);
-      margin-bottom: 0.75rem;
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+    .skill-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; }
+    .skill-card h3 { font-size: 1.1rem; color: var(--accent); margin-bottom: 0.75rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
     .tag {
       background: var(--bg-primary);
       color: var(--text-secondary);
@@ -212,39 +116,11 @@
       border: 1px solid var(--border);
     }
 
-    .timeline {
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
-    }
-
-    .job-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1.5rem;
-    }
-
-    .job-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 0.75rem;
-    }
-
-    .job-title {
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    .job-company {
-      color: var(--accent);
-      font-weight: 500;
-    }
-
+    .timeline { display: flex; flex-direction: column; gap: 1.5rem; }
+    .job-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; }
+    .job-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+    .job-title { font-size: 1.2rem; font-weight: 700; color: var(--text-primary); }
+    .job-company { color: var(--accent); font-weight: 500; }
     .job-date {
       font-size: 0.85rem;
       color: var(--text-secondary);
@@ -253,44 +129,17 @@
       border-radius: 4px;
       border: 1px solid var(--border);
     }
+    .job-card ul { padding-left: 1.25rem; color: var(--text-secondary); }
+    .job-card li { margin-bottom: 0.45rem; }
 
-    .job-card ul {
-      padding-left: 1.25rem;
-      color: var(--text-secondary);
-    }
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+    .info-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; }
+    .info-box h3 { font-size: 1.15rem; margin-bottom: 0.75rem; color: var(--accent); }
+    .info-box p, .info-box li { color: var(--text-secondary); }
+    .info-box ul { padding-left: 1.25rem; }
+    .info-box li { margin-bottom: 0.4rem; }
 
-    .job-card li {
-      margin-bottom: 0.45rem;
-    }
-
-    .two-col {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .info-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1.5rem;
-    }
-
-    .info-box h3 {
-      font-size: 1.15rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .info-box p {
-      color: var(--text-secondary);
-    }
-
-    .contact-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1rem;
-    }
-
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
     .contact-item {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -300,33 +149,11 @@
       color: var(--text-primary);
       transition: border-color 0.2s;
     }
+    .contact-item:hover { border-color: var(--accent); }
+    .contact-label { display: block; font-size: 0.8rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem; }
+    .contact-value { font-weight: 600; color: var(--accent); word-break: break-word; }
 
-    .contact-item:hover {
-      border-color: var(--accent);
-    }
-
-    .contact-label {
-      display: block;
-      font-size: 0.8rem;
-      color: var(--text-secondary);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 0.25rem;
-    }
-
-    .contact-value {
-      font-weight: 600;
-      color: var(--accent);
-      word-break: break-word;
-    }
-
-    footer {
-      text-align: center;
-      padding: 2rem 1.5rem;
-      color: var(--text-secondary);
-      font-size: 0.9rem;
-      border-top: 1px solid var(--border);
-    }
+    footer { text-align: center; padding: 2rem 1.5rem; color: var(--text-secondary); font-size: 0.9rem; border-top: 1px solid var(--border); }
 
     @media (max-width: 640px) {
       .hero h1 { font-size: 2.1rem; }
@@ -341,7 +168,7 @@
       <ul class="nav-links">
         <li><a href="#skills">Skills</a></li>
         <li><a href="#experience">Experience</a></li>
-        <li><a href="#education">Education</a></li>
+        <li><a href="#credentials">Credentials</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -356,7 +183,7 @@
         Dedicated to improving user experiences through reliable IT service desk support. Combining enterprise technical troubleshooting with a strong customer-facing background, I specialize in resolving hardware, software, identity, and network issues while meeting strict SLA targets.
       </p>
       <div class="hero-actions">
-        <a href="#contact" class="btn btn-primary">Get in Touch</a>
+        <a href="https://www.linkedin.com/in/alexis-galang-689100275" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Connect on LinkedIn</a>
         <a href="#experience" class="btn btn-outline">View Experience</a>
       </div>
     </section>
@@ -381,8 +208,8 @@
             <span class="tag">ServiceNow</span>
             <span class="tag">BMC Helix</span>
             <span class="tag">Remedy</span>
+            <span class="tag">ITIL® Fundamentals</span>
             <span class="tag">Salesforce Omnichannel</span>
-            <span class="tag">SLA Management</span>
           </div>
         </div>
 
@@ -414,4 +241,25 @@
             <span class="tag">Firewalls &amp; Routers</span>
             <span class="tag">Switches</span>
             <span class="tag">DNS &amp; DHCP</span>
-            <span class="tag">Connectivity Diagnostics</span>
+            <span class="tag">Wireless Diagnostics</span>
+            <span class="tag">Remote Printers</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <h3>Documentation &amp; AI Productivity</h3>
+          <div class="tags">
+            <span class="tag">Confluence</span>
+            <span class="tag">SharePoint</span>
+            <span class="tag">Knowledge Base SOPs</span>
+            <span class="tag">Prompt Engineering</span>
+            <span class="tag">Data Analytics</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2>Work Experience</h2>
+      <div class="timeline">
+        <div class="job-card">
