@@ -270,3 +270,7 @@
 @media (max-width: 520px) {
   .stack-grid { grid-template-columns: 1fr; }
 }
+/* Hide top badge & make cutout photo larger */
+.badge { display: none !important; }
+.hero-card { grid-template-columns: 1.05fr 0.95fr; }
+.photo-box img { max-width: 440px; width: 108%; transform: translateY(4px); }
