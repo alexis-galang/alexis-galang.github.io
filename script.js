@@ -13,3 +13,34 @@ document.addEventListener('DOMContentLoaded',()=>{
  const nav=[...links.querySelectorAll('a')];if('IntersectionObserver' in window){const so=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)nav.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-20% 0px -65% 0px'});document.querySelectorAll('section[id]').forEach(el=>so.observe(el))}
  function updateTop(){top.classList.toggle('show',scrollY>350)}window.addEventListener('scroll',updateTop,{passive:true});updateTop();top.addEventListener('click',()=>scrollTo({top:0,behavior:reduced?'auto':'smooth'}));document.getElementById('year').textContent=new Date().getFullYear();
 });
+
+
+// Training search, filters, and featured/all toggle (independent of Tech Stack filters).
+document.addEventListener('DOMContentLoaded',()=>{
+ const search=document.getElementById('trainingSearch');
+ const cards=[...document.querySelectorAll('.training-card')];
+ const buttons=[...document.querySelectorAll('.training-filter')];
+ const more=document.getElementById('trainingMore');
+ const count=document.getElementById('trainingCount');
+ const empty=document.getElementById('noTraining');
+ if(!search||!more||!count||!empty)return;
+ let category='all',expanded=false;
+ function update(){
+  const term=search.value.trim().toLocaleLowerCase();
+  const matching=cards.filter(c=>(category==='all'||c.dataset.category===category)&&c.textContent.toLocaleLowerCase().includes(term));
+  const showAll=expanded||term!==''||category!=='all';
+  cards.forEach(c=>{c.hidden=!matching.includes(c)||(!showAll&&c.dataset.featured!=='true')});
+  const visible=cards.filter(c=>!c.hidden).length;
+  count.textContent=`Showing ${visible} of ${matching.length} matching courses`;
+  empty.hidden=matching.length!==0;
+  more.hidden=category!=='all'||term!==''||matching.length<=12;
+  more.textContent=expanded?'Show featured training':'Show all training';
+  more.setAttribute('aria-expanded',String(expanded));
+ }
+ buttons.forEach(b=>b.addEventListener('click',()=>{category=b.dataset.trainingFilter;buttons.forEach(x=>{const on=x===b;x.classList.toggle('active',on);x.setAttribute('aria-pressed',String(on))});update()}));
+ search.addEventListener('input',update);
+ more.addEventListener('click',()=>{expanded=!expanded;update()});
+ update();
+});
+
+document.addEventListener('DOMContentLoaded',()=>{const dialog=document.getElementById('galleryDialog'),img=document.getElementById('galleryImage'),caption=document.getElementById('galleryCaption');if(!dialog||!dialog.showModal)return;document.querySelectorAll('.gallery-thumb').forEach(b=>b.addEventListener('click',()=>{img.src=b.dataset.full;img.alt=b.dataset.caption;caption.textContent=b.dataset.caption;dialog.showModal()}));document.getElementById('galleryClose').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});dialog.addEventListener('close',()=>img.removeAttribute('src'))});
