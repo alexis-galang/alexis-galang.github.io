@@ -44,3 +44,6 @@
 
 /* Concise professional introduction and about section */
 .pitch-title{font-size:clamp(1.55rem,3vw,2.15rem);line-height:1.25;margin:0 0 1rem;color:var(--navy)}.pitch{max-width:790px;padding-top:2.8rem;padding-bottom:2.5rem}.pitch p{max-width:700px;margin:.8rem auto}.pitch .pill{margin:1.4rem auto 0;max-width:330px}.about-role{font-size:1.05rem;line-height:1.5;color:var(--ocean);margin:0 0 1rem}.about-education{font-size:.82rem!important;color:var(--slate)!important;border-top:1px solid var(--line);padding-top:.75rem;margin-top:1rem!important}
+
+/* Larger hero portrait while keeping the text readable */
+@media(min-width:821px){.hero-card{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:.5rem}.photo-box{min-height:420px;align-self:end}.photo-box img{width:100%;max-width:480px;max-height:520px;object-fit:contain;object-position:center bottom}.hero-txt{position:relative;z-index:1}}@media(min-width:821px) and (max-width:1050px){.photo-box img{max-width:430px}.photo-box{min-height:350px}}@media(max-width:820px){.photo-box img{max-width:320px}}
